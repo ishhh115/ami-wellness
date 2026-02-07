@@ -1,0 +1,259 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* AroMi - Sophisticated Wellness Design System */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Core Palette - Sophisticated Wellness */
+    --background: 40 20% 98%; /* Off-white #FAFAF9 */
+    --foreground: 210 10% 23%; /* Charcoal */
+
+    --card: 40 20% 98%;
+    --card-foreground: 210 10% 23%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 10% 23%;
+
+    /* Emerald/Sage Primary */
+    --primary: 152 35% 45%;
+    --primary-foreground: 40 20% 98%;
+
+    /* Soft sage secondary */
+    --secondary: 150 15% 92%;
+    --secondary-foreground: 210 10% 23%;
+
+    --muted: 150 10% 94%;
+    --muted-foreground: 210 8% 45%;
+
+    /* Sage accent */
+    --accent: 152 25% 88%;
+    --accent-foreground: 152 35% 30%;
+
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 40 20% 98%;
+
+    --border: 150 15% 88%;
+    --input: 150 15% 90%;
+    --ring: 152 35% 45%;
+
+    --radius: 0.75rem;
+
+    /* Glassmorphism */
+    --glass-bg: 0 0% 100% / 0.7;
+    --glass-border: 0 0% 100% / 0.3;
+    --glass-blur: 20px;
+
+    /* Gradients */
+    --gradient-emerald: linear-gradient(135deg, hsl(152 35% 45%), hsl(160 30% 55%));
+    --gradient-sage: linear-gradient(135deg, hsl(150 20% 94%), hsl(152 25% 88%));
+    --gradient-warm: linear-gradient(135deg, hsl(40 20% 98%), hsl(35 25% 95%));
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px -2px hsl(210 10% 23% / 0.08);
+    --shadow-md: 0 8px 24px -8px hsl(210 10% 23% / 0.12);
+    --shadow-lg: 0 16px 48px -16px hsl(210 10% 23% / 0.15);
+    --shadow-emerald: 0 8px 32px -8px hsl(152 35% 45% / 0.25);
+    --shadow-pulse: 0 0 0 0 hsl(152 35% 45% / 0.4);
+
+    --sidebar-background: 40 20% 98%;
+    --sidebar-foreground: 210 10% 23%;
+    --sidebar-primary: 152 35% 45%;
+    --sidebar-primary-foreground: 40 20% 98%;
+    --sidebar-accent: 152 25% 88%;
+    --sidebar-accent-foreground: 152 35% 30%;
+    --sidebar-border: 150 15% 88%;
+    --sidebar-ring: 152 35% 45%;
+  }
+
+  .dark {
+    --background: 210 15% 8%;
+    --foreground: 40 20% 95%;
+
+    --card: 210 12% 12%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 210 12% 10%;
+    --popover-foreground: 40 20% 95%;
+
+    --primary: 152 40% 50%;
+    --primary-foreground: 210 15% 8%;
+
+    --secondary: 210 10% 18%;
+    --secondary-foreground: 40 20% 95%;
+
+    --muted: 210 10% 20%;
+    --muted-foreground: 210 8% 60%;
+
+    --accent: 152 25% 25%;
+    --accent-foreground: 152 40% 70%;
+
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 40 20% 95%;
+
+    --border: 210 10% 20%;
+    --input: 210 10% 18%;
+    --ring: 152 40% 50%;
+
+    --glass-bg: 210 15% 10% / 0.8;
+    --glass-border: 210 10% 25% / 0.4;
+
+    --sidebar-background: 210 12% 10%;
+    --sidebar-foreground: 40 20% 95%;
+    --sidebar-primary: 152 40% 50%;
+    --sidebar-primary-foreground: 210 15% 8%;
+    --sidebar-accent: 152 25% 25%;
+    --sidebar-accent-foreground: 152 40% 70%;
+    --sidebar-border: 210 10% 20%;
+    --sidebar-ring: 152 40% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', serif;
+    @apply font-medium tracking-tight;
+  }
+}
+
+@layer components {
+  /* Glassmorphism */
+  .glass {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid hsl(var(--glass-border));
+  }
+
+  .glass-card {
+    @apply glass rounded-2xl shadow-lg;
+  }
+
+  .glass-nav {
+    @apply glass border-b border-border/50;
+  }
+
+  /* Gradient backgrounds */
+  .bg-gradient-emerald {
+    background: var(--gradient-emerald);
+  }
+
+  .bg-gradient-sage {
+    background: var(--gradient-sage);
+  }
+
+  .bg-gradient-warm {
+    background: var(--gradient-warm);
+  }
+
+  /* Premium shadows */
+  .shadow-emerald {
+    box-shadow: var(--shadow-emerald);
+  }
+
+  /* Pulsing border animation */
+  .pulse-border {
+    animation: pulse-border 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-border {
+    0%, 100% {
+      box-shadow: 0 0 0 0 hsl(152 35% 45% / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 8px hsl(152 35% 45% / 0);
+    }
+  }
+
+  /* Serif display text */
+  .font-serif-display {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* Bento grid */
+  .bento-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, minmax(180px, 1fr));
+  }
+
+  .bento-item-lg {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .bento-item-wide {
+    grid-column: span 2;
+  }
+
+  @media (max-width: 768px) {
+    .bento-grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+    }
+
+    .bento-item-lg,
+    .bento-item-wide {
+      grid-column: span 1;
+      grid-row: span 1;
+    }
+  }
+
+  /* Chat bubbles */
+  .chat-bubble {
+    @apply glass-card px-4 py-3 max-w-[80%];
+  }
+
+  .chat-bubble-user {
+    @apply bg-primary text-primary-foreground ml-auto rounded-tl-2xl rounded-tr-sm rounded-br-2xl rounded-bl-2xl;
+  }
+
+  .chat-bubble-ai {
+    @apply mr-auto rounded-tl-sm rounded-tr-2xl rounded-br-2xl rounded-bl-2xl;
+  }
+
+  /* Progress ring */
+  .progress-ring {
+    transform: rotate(-90deg);
+  }
+
+  .progress-ring-circle {
+    transition: stroke-dashoffset 0.5s ease-out;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
