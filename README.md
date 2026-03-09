@@ -1,4 +1,4 @@
-mi is a full-stack wellness platform that transforms static health data into a dynamic, AI-driven "Perspective". By leveraging a Groq-powered AI agent and a persistent PostgreSQL backend, ami provides users with a secure "Health Vault" to track vitals and receive real-time, context-aware coaching.
+ami is a full-stack wellness platform that transforms static health data into a dynamic, AI-driven "Perspective". By leveraging a Groq-powered AI agent and a persistent PostgreSQL backend, ami provides users with a secure "Health Vault" to track vitals and receive real-time, context-aware coaching.
 
 🛠️ Technical Architecture
 Real-Time AI Inference: Integrated Groq (Llama 3) to provide sub-second wellness advice, utilizing the user's live profile data for personalized blueprints.
